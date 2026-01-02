@@ -1,0 +1,34 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Recommendations for user {{ user_id }}</title>
+  </head>
+  <body>
+    <h1>Recommendations for user {{ user_id }}</h1>
+
+    <h2>Item-based CF</h2>
+    {% if rows_cf %}
+      <ol>
+      {% for r in rows_cf %}
+        <li>{{ r.title }} (id: {{ r.movieId }}) — score: {{ '%.3f' % r.score }}</li>
+      {% endfor %}
+      </ol>
+    {% else %}
+      <p>No CF recommendations available.</p>
+    {% endif %}
+
+    <h2>Content-based</h2>
+    {% if rows_content %}
+      <ol>
+      {% for r in rows_content %}
+        <li>{{ r.title }} (id: {{ r.movieId }}) — score: {{ '%.3f' % r.score }}</li>
+      {% endfor %}
+      </ol>
+    {% else %}
+      <p>No content-based recommendations available.</p>
+    {% endif %}
+
+    <p><a href="/">Back</a></p>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>MovieLens Recommender</title>
+  </head>
+  <body>
+    <h1>MovieLens Recommender</h1>
+    <form action="/recommend" method="post">
+      <label for="user_id">User ID:</label>
+      <input list="users" name="user_id" id="user_id" required>
+      <datalist id="users">
+        {% for u in sample_users %}
+          <option value="{{u}}">User {{u}}</option>
+        {% endfor %}
+      </datalist>
+      <br>
+      <label for="k">Top K:</label>
+      <input type="number" name="k" id="k" value="10" min="1" max="100">
+      <br>
+      <button type="submit">Recommend</button>
+    </form>
+    <p>Tip: try user IDs like 1, 2, 3, ...</p>
+  </body>
+</html>
